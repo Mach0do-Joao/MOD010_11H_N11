@@ -43,6 +43,9 @@ namespace GestaoEquipamentos.Interface
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
+            // TODO Fase 1: ler os dados das caixas; no modo adicionar criar o objeto com new e guardá-lo
+            //              em EquipamentoCriado; no modo editar alterar os campos de equipamentoEmEdicao
+            //              (sem criar nenhum objeto novo). No fim: DialogResult = DialogResult.OK;
             string marca = txtMarca.Text.Trim();
             string modelo = txtModelo.Text.Trim();
             string sala = txtSala.Text.Trim();
@@ -157,11 +160,6 @@ namespace GestaoEquipamentos.Interface
             DialogResult = DialogResult.OK;     // fecha o formulário e devolve OK a quem o abriu
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-            DialogResult = DialogResult.Cancel;
-        }
-
         private void AtualizarResumo()
         {
             lblResumo.Text = "Equipamentos na lista: " + equipamentos.Count;
@@ -179,50 +177,6 @@ namespace GestaoEquipamentos.Interface
         }
         // TODO Fase 1: criar um segundo construtor, para EDITAR, que recebe o equipamento selecionado,
         //              o guarda em equipamentoEmEdicao e preenche as caixas com os dados dele
-
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            // TODO Fase 1: ler os dados das caixas; no modo adicionar criar o objeto com new e guardá-lo
-            //              em EquipamentoCriado; no modo editar alterar os campos de equipamentoEmEdicao
-            //              (sem criar nenhum objeto novo). No fim: DialogResult = DialogResult.OK;
-            string marca = txtMarca.Text.Trim();
-            string modelo = txtModelo.Text.Trim();
-            string sala = txtSala.Text.Trim();
-            int anoAquisicao = (int)nudAno.Value;           // conversão explícita (cast): decimal -> int
-            decimal precoCompra = nudPreco.Value;
-
-            // Validar TUDO antes de criar ou alterar o objeto
-            if (marca == "" || modelo == "" || sala == "")
-            {
-                MessageBox.Show("Preencha a marca, o modelo e a sala.", "Dados em falta",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (precoCompra <= 0)
-            {
-                MessageBox.Show("O preço tem de ser maior do que zero.", "Dados inválidos",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (equipamentoEmEdicao == null)
-            {
-                // Modo ADICIONAR: cria um objeto NOVO
-                EquipamentoCriado = new Equipamento(marca, modelo, sala, anoAquisicao, precoCompra);
-            }
-            else
-            {
-                // Modo EDITAR: altera o objeto que já existe (não cria nenhum objeto novo)
-                equipamentoEmEdicao.marca = marca;
-                equipamentoEmEdicao.modelo = modelo;
-                equipamentoEmEdicao.sala = sala;
-                equipamentoEmEdicao.anoAquisicao = anoAquisicao;
-                equipamentoEmEdicao.AlterarPrecoCompra(precoCompra);
-            }
-
-            DialogResult = DialogResult.OK;     // fecha o formulário e devolve OK a quem o abriu
-        }
-
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
