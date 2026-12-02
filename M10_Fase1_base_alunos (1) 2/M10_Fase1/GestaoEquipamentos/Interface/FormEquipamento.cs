@@ -25,21 +25,24 @@ namespace GestaoEquipamentos.Interface
             nudAno.Value = DateTime.Today.Year;
         }
 
-        // Construtor para EDITAR: recebe o equipamento que está selecionado na lista
         public FormEquipamento(Equipamento equipamento)
         {
             InitializeComponent();
+
             Text = "Editar equipamento";
+
             nudAno.Minimum = Equipamento.ANO_MINIMO_AQUISICAO;
             nudAno.Maximum = DateTime.Today.Year;
 
             equipamentoEmEdicao = equipamento;
+
             txtMarca.Text = equipamento.marca;
             txtModelo.Text = equipamento.modelo;
             txtSala.Text = equipamento.sala;
             nudAno.Value = equipamento.anoAquisicao;
             nudPreco.Value = equipamento.ObterPrecoCompra();
         }
+        // Construtor para EDITAR: recebe o equipamento que está selecionado na lista
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {

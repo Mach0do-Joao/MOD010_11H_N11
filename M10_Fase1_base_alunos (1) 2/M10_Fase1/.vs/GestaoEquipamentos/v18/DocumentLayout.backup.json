@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|solutionrelative:gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|c:\\users\\esen\\desktop\\github\\mod010_11h_n11\\m10_fase1_base_alunos (1) 2\\m10_fase1\\gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|solutionrelative:gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|solutionrelative:gestaoequipamentos\\interface\\formequipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6B1E2C3A-4D5F-4A7B-9C8D-0E1F2A3B4C5D}|GestaoEquipamentos\\GestaoEquipamentos.csproj|c:\\users\\esen\\desktop\\github\\mod010_11h_n11\\m10_fase1_base_alunos (1) 2\\m10_fase1\\gestaoequipamentos\\modelo\\equipamento.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,8 +54,7 @@
               "RelativeToolTip": "GestaoEquipamentos\\Interface\\FormEquipamento.Designer.cs",
               "ViewState": "AgIAACwBAAAAAAAAAAAYwDcBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T20:43:03.728Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T20:43:03.728Z"
             },
             {
               "$type": "Document",
@@ -92,20 +91,19 @@
               "RelativeToolTip": "GestaoEquipamentos\\Modelo\\Equipamento.cs",
               "ViewState": "AgIAABAAAAAAAAAAAAAqwBoAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T10:23:04.279Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-12T10:23:04.279Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FormEquipamento.cs [Projeto]",
+              "DocumentIndex": 1,
+              "Title": "FormEquipamento.cs [Design]",
               "DocumentMoniker": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\GestaoEquipamentos\\Interface\\FormEquipamento.cs",
               "RelativeDocumentMoniker": "GestaoEquipamentos\\Interface\\FormEquipamento.cs",
-              "ToolTip": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\GestaoEquipamentos\\Interface\\FormEquipamento.cs [Projeto]",
-              "RelativeToolTip": "GestaoEquipamentos\\Interface\\FormEquipamento.cs [Projeto]",
+              "ToolTip": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\GestaoEquipamentos\\Interface\\FormEquipamento.cs [Design]",
+              "RelativeToolTip": "GestaoEquipamentos\\Interface\\FormEquipamento.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-12T11:33:47.255Z",
-              "EditorCaption": " [Projeto]"
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
@@ -120,13 +118,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "FormEquipamento.cs",
               "DocumentMoniker": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\GestaoEquipamentos\\Interface\\FormEquipamento.cs",
               "RelativeDocumentMoniker": "GestaoEquipamentos\\Interface\\FormEquipamento.cs",
               "ToolTip": "C:\\Users\\ESEN\\Desktop\\github\\MOD010_11H_N11\\M10_Fase1_base_alunos (1) 2\\M10_Fase1\\GestaoEquipamentos\\Interface\\FormEquipamento.cs",
               "RelativeToolTip": "GestaoEquipamentos\\Interface\\FormEquipamento.cs",
-              "ViewState": "AgIAAKAAAAAAAAAAAAAAAKAAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAAADQAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-11T19:24:04.457Z",
               "EditorCaption": ""
