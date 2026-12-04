@@ -27,26 +27,39 @@ namespace GestaoEquipamentos.Interface
             Text = "Gestão de Equipamentos - " + Escola.NOME;
             DadosExemplo.Carregar(equipamentos);
             txtResponsavel.Text = Escola.ObterResponsavel();
-        }
 
-        // Construtor para EDITAR: recebe o equipamento que está selecionado na lista
-        public FormEquipamento(Equipamento equipamento)
-        {
-            InitializeComponent();
-            Text = "Editar equipamento";
-            nudAno.Minimum = Equipamento.ANO_MINIMO_AQUISICAO;
-            nudAno.Maximum = DateTime.Today.Year;
-
-            equipamentoEmEdicao = equipamento;
-            txtMarca.Text = equipamento.marca;
-            txtModelo.Text = equipamento.modelo;
-            txtSala.Text = equipamento.sala;
-            nudAno.Value = equipamento.anoAquisicao;
-            nudPreco.Value = equipamento.ObterPrecoCompra();
+            MostrarEquipamentos();
         }
-        // TODO Fase 1: no fim do construtor, chamar MostrarEquipamentos()
 
         // ---------- Mostrar dados ----------
+
+        private void MostrarEquipamentos()
+        {
+            lvEquipamentos.Items.Clear();
+            foreach (Equipamento equipamento in equipamentos)
+            {
+                lvEquipamentos.Items.Add(CriarLinha(equipamento));
+            }
+            txtDetalhes.Text = "";
+            AtualizarResumo();
+        }
+        // Construtor para EDITAR: recebe o equipamento que está selecionado na list
+        // TODO Fase 1: no fim do construtor, chamar MostrarEquipamentos()
+
+        private ListViewItem CriarLinha(Equipamento equipamento)
+        {
+            ListViewItem linha = new ListViewItem(equipamento.ObterId().ToString());
+            linha.SubItems.Add("");                             // Tipo (Fase 6)
+            linha.SubItems.Add(equipamento.marca);
+            linha.SubItems.Add(equipamento.modelo);
+            linha.SubItems.Add("");                             // N.º de série (Fase 3)
+            linha.SubItems.Add(equipamento.sala);
+            linha.SubItems.Add(equipamento.anoAquisicao.ToString());
+            linha.SubItems.Add(equipamento.ObterPrecoCompra().ToString("0.00") + " €");
+            linha.SubItems.Add("");                             // Estado (Fase 8)
+            linha.SubItems.Add("");                             // Valor atual (Fase 6)
+            return linha;
+        }
 
         private void MostrarEquipamentos() // mostrar os objetos na lista view
         {
@@ -81,20 +94,23 @@ namespace GestaoEquipamentos.Interface
             //lblResumo.Text = "Equipamentos na lista:" + equipamentos.Count;
         }
 
-        private ListViewItem CriarLinha(Equipamento equipamento)
+        private void AtualizarResumo()
         {
-            ListViewItem linha = new ListViewItem("");          // Id (Fase 2)
-            linha.SubItems.Add("");                             // Tipo (Fase 6)
-            linha.SubItems.Add(equipamento.marca);
-            linha.SubItems.Add(equipamento.modelo);
-            linha.SubItems.Add("");                             // N.º de série (Fase 3)
-            linha.SubItems.Add(equipamento.sala);
-            linha.SubItems.Add(equipamento.anoAquisicao.ToString());
-            linha.SubItems.Add(equipamento.precoCompra.ToString("0.00") + " €");
-            linha.SubItems.Add("");                             // Estado (Fase 8)
-            linha.SubItems.Add("");                             // Valor atual (Fase 6)
-            return linha;
+            lblResumo.Text = "Equipamentos na lista: " + equipamentos.Count;
         }
+
+        // Devolve o equipamento selecionado na lista, ou null se não houver nenhum selecionado
+        private Equipamento ObterEquipamentoSelecionado()
+        {
+            if (lvEquipamentos.SelectedIndices.Count == 0)
+            {
+                return null;
+            }
+            int indice = lvEquipamentos.SelectedIndices[0];
+            return equipamentos[indice];
+        }
+
+        // ---------- Botões ----------
 
         // TODO Fase 1: criar o método MostrarEquipamentos(), que limpa a ListView
         //              (lvEquipamentos.Items.Clear()) e junta uma linha por equipamento.
