@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GestaoEquipamentos.Modelo
 {
@@ -11,112 +9,133 @@ namespace GestaoEquipamentos.Modelo
         public const int ANO_MINIMO_AQUISICAO = 2000;
         private static int proximoId = 1;
         private readonly int id;
-        public string marca;
-        public string modelo;
-        public string sala;
-        public int anoAquisicao;
-        public decimal precoCompra;
 
-        public static bool TextoValido(string texto)
+        // Campos privados
+        private string marca;
+        private string modelo;
+        private string numeroSerie;
+        private string sala;
+        private int anoAquisicao;
+        private decimal precoCompra;
+
+        // Propriedade só de leitura Id
+        public int Id => id;
+
+        // Propriedade pública Marca
+        public string Marca
         {
-            if (texto == null)
+            get { return marca; }
+            set
             {
-                return false;
+                if (TextoValido(value))
+                {
+                    marca = value.Trim();
+                }
             }
+        }
 
-            if (texto.Trim().Length < 2)
+        // Propriedade pública Modelo
+        public string Modelo
+        {
+            get { return modelo; }
+            set
             {
-                return false;
+                if (TextoValido(value))
+                {
+                    modelo = value.Trim();
+                }
             }
-
-            return true;
         }
 
-        public static bool AnoValido(int ano)
+        // Propriedade pública NumeroSerie
+        public string NumeroSerie
         {
-            if (ano < ANO_MINIMO_AQUISICAO || ano > DateTime.Today.Year)
+            get { return numeroSerie; }
+            set
             {
-                return false;
+                if (NumeroSerieValido(value))
+                {
+                    numeroSerie = value.Trim().ToUpper();
+                }
             }
-
-            return true;
         }
 
-        public static bool PrecoValido(decimal preco)
+        // Propriedade pública Sala
+        public string Sala
         {
-            if (preco <= 0)
+            get { return sala; }
+            set
             {
-                return false;
+                if (TextoValido(value))
+                {
+                    sala = value.Trim().ToUpper();
+                }
             }
-
-            return true;
         }
 
-        public Equipamento(string _marca, string _modelo, string _sala, int _anoAquisicao, decimal _precoCompra)
+        // Propriedade pública AnoAquisicao
+        public int AnoAquisicao
         {
-            id = proximoId;
-            proximoId++;
-
-            marca = _marca;
-            modelo = _modelo;
-            sala = _sala;
-            anoAquisicao = _anoAquisicao;
-            AlterarPrecoCompra(_precoCompra);
-        }
-
-        public int ObterId()
-        {
-            return id;
-        }
-
-        public decimal ObterPrecoCompra()
-        {
-            return precoCompra;
-        }
-
-        public bool AlterarPrecoCompra(decimal novoPreco)
-        {
-            if (novoPreco <= 0)
+            get { return anoAquisicao; }
+            set
             {
-                return false;
+                if (AnoValido(value))
+                {
+                    anoAquisicao = value;
+                }
             }
-            precoCompra = novoPreco;
-            return true;
         }
 
-        public string ObterSala()
+        // Propriedade pública PrecoCompra
+        public decimal PrecoCompra
         {
-            return sala;
+            get => precoCompra;
+            set => precoCompra = PrecoValido(value) ? value : precoCompra;
         }
 
-        public bool AlterarSala(string novaSala)
+        public Equipamento(string marca, string modelo, string numeroSerie, string sala, int anoAquisicao, decimal precoCompra)
         {
-            if (novaSala == null || novaSala.Trim().Length < 2)
-            {
-                return false;
-            }
-            sala = novaSala.Trim().ToUpper();
-            return true;
-        }
-
-        public int ObterAnoAquisicao()
-        {
-            return anoAquisicao;
-        }
-
-        public bool AlterarAnoAquisicao(int novoAno)
-        {
-            if (novoAno < ANO_MINIMO_AQUISICAO || novoAno > DateTime.Today.Year)
-            {
-                return false;
-            }
-            anoAquisicao = novoAno;
-            return true;
+            id = proximoId++;
+            Marca = marca;
+            Modelo = modelo;
+            NumeroSerie = numeroSerie;
+            Sala = sala;
+            AnoAquisicao = anoAquisicao;
+            PrecoCompra = precoCompra;
         }
 
         public string ObterDescricao()
         {
-            return "Marca: " + marca + "\nModelo: " + modelo + "\nSala: " + sala + "\nAno de Aquisição: " + anoAquisicao + "\nPreço de Compra: " + precoCompra;
+            return $"#{Id} - {Marca} {Modelo} ({Sala}) - {AnoAquisicao} - {PrecoCompra:0.00} €";
+        }
+
+        public static bool TextoValido(string texto)
+        {
+            return texto != null && texto.Trim().Length >= 2;
+        }
+
+        public static bool AnoValido(int ano)
+        {
+            return ano >= ANO_MINIMO_AQUISICAO && ano <= DateTime.Today.Year;
+        }
+
+        public static bool PrecoValido(decimal preco)
+        {
+            return preco > 0;
+        }
+
+        public static bool NumeroSerieValido(string numeroSerie)
+        {
+            return numeroSerie != null && numeroSerie.Trim().Length >= 5;
         }
     }
 }
+
+//Pensa(no caderno): escreve no formulário a linha equipamento.Id = 5;. Que erro aparece? Porque é queo Id não deve ter set?
+
+
+/* Ao escreveres equipamento.Id = 5; no formulário, aparece o erro de compilação CS0200: a propriedade Equipamento.
+Id não pode ser atribuída porque é só de leitura (read-only), uma vez que só tem get.
+O Id não deve ter set porque serve como identificador único e automático de cada equipamento (id = proximoId++; no construtor). 
+Se pudesse ser alterado fora da classe, podiam surgir IDs repetidos, perder-se a correspondência com o equipamento na lista ou alterar 
+a identidade de um registo que continua a ser o mesmo mesmo depois de editado./*
